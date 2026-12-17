@@ -12,58 +12,56 @@
     }
 
     html, body {
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #101829 0%, #06080d 75%, #020305 100%);
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-    }
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #101829 0%, #06080d 75%, #020305 100%);
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px; /* Creates uniform allowance between your title/header, #card, and footer */
+  -webkit-font-smoothing: antialiased;
+}
 
-    /* Main Glassmorphic Card */
-    #card {
-      width: 92%;
-      max-width: 540px;
-      min-height: 290px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 32px 30px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8),
-                  0 0 30px rgba(0, 112, 209, 0.12);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: max-width 0.3s ease, min-height 0.3s ease;
-    }
+   /* 1. Reduce top padding on #card to move #brand and the logo higher */
+#card {
+  width: 92%;
+  max-width: 540px;
+  min-height: 290px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px 30px 32px; /* Reduced top padding from 32px to 20px */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8),
+              0 0 30px rgba(0, 112, 209, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: max-width 0.3s ease, min-height 0.3s ease;
+}
 
     /* Header / Branding (Preserved #brand ID) */
-    #brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #94a3b8;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
+   /* Header / Branding (Preserved #brand ID) */
+#brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding-bottom: 14px; /* Slightly tighter than 18px */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+}
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
 
     .brand-dot {
       width: 10px;
@@ -75,11 +73,10 @@
     }
 
     #brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
+  width: 160px;
+  height: 48px;
+  object-fit: contain;
+}
 
     /* Center Stage inside Card */
     .stage {
@@ -281,15 +278,34 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
+	
+	footer {
+  margin-top: 24px; /* Adds space above the footer to push it down */
+  font-size: 20px;
+  font-weight: 800;
+  color: #7fd0a0;
+  letter-spacing: 0.5px;
+  background: #11151b;
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #1e2732;
+  border-radius: 20px;
+}
   </style>
 </head>
 <body>
-
+<div id="brand">
+<img src="logo_raw.png" alt="" width="28" height="28">
+</div>
+  <div id="Header">
+    <h1>PS4 ORMOC GAMING CONSOLE REPAIR</h1>
+    
+  </div>
 <div id="card">
   <div id="brand">
     <div class="brand-left">
       <span class="brand-dot"></span>
-      <span>Ormoc Gaming Console Repair</span>
+      <span>PlayStation 4 WebKit & Kernel Exploit Host</span>
     </div>
     <span style="color:#38bdf8;">14.04</span>
   </div>
@@ -450,6 +466,7 @@
         }
       }
     </script>
+	 <footer>Designed by FB: Aladin Fernandez Toel</footer>
     <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
 	<script type="module" src="./rpc_worker.js" onerror="loaderError()"></script>
   </body>
