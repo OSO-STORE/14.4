@@ -61,19 +61,14 @@
   #card {
     width: 92%;
     max-width: 540px;
-    height: 360px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    height: 350px;
     border-radius: 20px;
-    padding: 20px 30px 26px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 112, 209, 0.12);
-    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     position: relative;
     flex-shrink: 0;
-    overflow: hidden;
+   
   }
 
   #brand {
@@ -107,7 +102,7 @@
     animation: pulse 2s infinite ease-in-out;
   }
 
-  .stage {
+    .stage {
     flex: 1;
     position: relative;
     display: flex;
@@ -117,7 +112,9 @@
     padding: 14px 0 0;
     width: 100%;
     min-height: 0;
+    background: transparent !important;
   }
+
 
   /* Log Text at the Top, Filling the Full Area */
   #wrap {
@@ -131,6 +128,7 @@
 
   #state {
     display: block;
+    text-align: center;
     font-size: 12px;
     font-weight: 700;
     color: #38bdf8;
@@ -141,21 +139,23 @@
     flex-shrink: 0;
   }
 
-  #out {
+
+    #out {
     display: block;
     white-space: pre-wrap;
     word-break: break-word;
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
     font-size: 12px;
     line-height: 1.55;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    border: none;
     border-radius: 12px;
     padding: 12px 16px;
     flex: 1;
     overflow-y: auto;
     color: #cbd5e1;
   }
+
 
   /* Spinner Floating Dead-Center (Takes Zero Layout Space) */
   .spinner-box {
@@ -166,6 +166,7 @@
     margin: 0;
     z-index: 10;
     pointer-events: none;
+    background: transparent !important;
   }
 
   .spinner {
@@ -176,8 +177,10 @@
     border-top-color: #38bdf8;
     border-right-color: #0070d1;
     box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    background: transparent !important;
     animation: spin 0.9s linear infinite;
   }
+
 
   #msg {
     display: none;
@@ -300,8 +303,8 @@
     50% { opacity: 0.45; transform: scale(0.85); }
   }
 
-  footer {
-    margin-top: 8px;
+   footer {
+    margin-top: -12px;
     font-size: 18px;
     font-weight: 800;
     color: #7fd0a0;
@@ -457,6 +460,12 @@
           if (!q1404.has("verbose")) q1404.set("verbose", "1");
           if (!q1404.has("slots")) q1404.set("slots", "5000000");
           if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+		            /* Auto-arm the PS4 Pro DMEM test (no UI change, no URL to type):
+             the browser user agent cannot tell Pro from Fat/Slim, but the
+             DMEM map can -- js/stages/01_fire_bh.js stays silent on standard
+             maps and shows one confirm dialog only on Pro-like maps. Pass
+             pro_dmem_manual=0 to opt out entirely. */
+          if (!q1404.has("pro_dmem_manual")) q1404.set("pro_dmem_manual", "1");
           var qs1404 = q1404.toString();
           window.__gr1404Query = qs1404;
           try {
