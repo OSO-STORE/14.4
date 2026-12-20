@@ -4,124 +4,159 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PS4 Ormoc Jailbreaker</title>
-  <style>
+  <script>
+  if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
+    window.location.replace("cache.html");
+  }
+</script>
+
+<style>
   *, *::before, *::after {
+    -webkit-box-sizing: border-box;
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
 
   html, body {
-    min-height: 100vh;
+    height: 100vh;
     width: 100vw;
-    overflow-x: hidden;
+    overflow: hidden;
+    background: #06080d;
+    background: -webkit-radial-gradient(50% 25%, circle, #101829 0%, #06080d 75%, #020305 100%);
     background: radial-gradient(circle at 50% 25%, #101829 0%, #06080d 75%, #020305 100%);
     color: #f1f5f9;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: -webkit-flex;
     display: flex;
+    -webkit-flex-direction: column;
     flex-direction: column;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: center;
     justify-content: center;
-    gap: 14px;
-    padding: 16px 0;
+    padding: 12px 0;
     -webkit-font-smoothing: antialiased;
   }
 
   .brand-logo {
+    display: -webkit-flex;
     display: flex;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: center;
     justify-content: center;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
+    margin-bottom: 8px;
   }
 
   .brand-logo img {
-    width: 160px;
-    height: 48px;
+    width: 150px;
+    height: 44px;
     object-fit: contain;
   }
 
   #Header {
     text-align: center;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
     padding: 0 16px;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
   }
 
   #Header h1 {
-    font-size: 40px;
+    font-size: 36px;
     font-weight: 900;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #f8fafc;
     text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
-  /* Locked Card Dimensions Across All States (Running, Done, Fail) */
+  /* Transparent Card Locked to Fit PS4 Browser */
   #card {
     width: 92%;
     max-width: 540px;
-    height: 350px;
-    border-radius: 20px;
-    -webkit-backdrop-filter: blur(12px);
+    height: 330px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: -webkit-flex;
     display: flex;
+    -webkit-flex-direction: column;
     flex-direction: column;
     position: relative;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
-   
+    margin-bottom: 14px;
   }
 
   #brand {
+    display: -webkit-flex;
     display: flex;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: space-between;
     justify-content: space-between;
-    gap: 12px;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #94a3b8;
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     width: 100%;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
   }
 
   .brand-left {
+    display: -webkit-flex;
     display: flex;
+    -webkit-align-items: center;
     align-items: center;
-    gap: 10px;
   }
 
   .brand-dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
+    margin-right: 10px;
     background: #0070d1;
     box-shadow: 0 0 12px #0070d1;
+    -webkit-animation: pulse 2s infinite ease-in-out;
     animation: pulse 2s infinite ease-in-out;
   }
 
-    .stage {
+  .stage {
+    -webkit-flex: 1;
     flex: 1;
     position: relative;
+    display: -webkit-flex;
     display: flex;
+    -webkit-flex-direction: column;
     flex-direction: column;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: center;
     justify-content: center;
-    padding: 14px 0 0;
+    padding: 12px 0 0;
     width: 100%;
     min-height: 0;
     background: transparent !important;
   }
 
-
   /* Log Text at the Top, Filling the Full Area */
   #wrap {
     width: 100%;
     height: 100%;
+    -webkit-flex: 1;
     flex: 1;
+    display: -webkit-flex;
     display: flex;
+    -webkit-flex-direction: column;
     flex-direction: column;
     min-height: 0;
   }
@@ -136,34 +171,34 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     min-height: 18px;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
   }
 
-
-    #out {
+  #out {
     display: block;
     white-space: pre-wrap;
     word-break: break-word;
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
     font-size: 12px;
-    line-height: 1.55;
-    background: transparent;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 16px;
+    line-height: 1.5;
+    background: transparent !important;
+    border: none !important;
+    padding: 8px 12px;
+    -webkit-flex: 1;
     flex: 1;
     overflow-y: auto;
     color: #cbd5e1;
   }
 
-
-  /* Spinner Floating Dead-Center (Takes Zero Layout Space) */
+  /* Spinner Floating Dead-Center (PS4 WebKit Safe Margin Centering) */
   .spinner-box {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
     z-index: 10;
     pointer-events: none;
     background: transparent !important;
@@ -178,9 +213,9 @@
     border-right-color: #0070d1;
     box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
     background: transparent !important;
+    -webkit-animation: spin 0.9s linear infinite;
     animation: spin 0.9s linear infinite;
   }
-
 
   #msg {
     display: none;
@@ -195,29 +230,39 @@
     padding: 18px 24px;
     border-radius: 14px;
     text-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    -webkit-animation: fadeUp 0.35s ease both;
     animation: fadeUp 0.35s ease both;
     width: 100%;
   }
 
   #success {
     display: none;
+    -webkit-flex-direction: column;
     flex-direction: column;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: center;
     justify-content: center;
-    gap: 16px;
     text-align: center;
     height: 100%;
+    width: 100%;
   }
 
   #success-check {
     width: 72px;
     height: 72px;
+    margin-bottom: 14px;
     border-radius: 50%;
+    background: -webkit-linear-gradient(315deg, #10b981 0%, #059669 100%);
     background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+    display: -webkit-flex;
     display: flex;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-justify-content: center;
     justify-content: center;
+    -webkit-animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
     animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
   }
 
@@ -238,6 +283,7 @@
     text-transform: uppercase;
     color: #10b981;
     text-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    -webkit-animation: fadeUp 0.4s ease 0.15s both;
     animation: fadeUp 0.4s ease 0.15s both;
   }
 
@@ -260,6 +306,7 @@
   }
 
   body.done #success {
+    display: -webkit-flex !important;
     display: flex !important;
   }
 
@@ -270,7 +317,7 @@
   /* Keep exact same card size even in ?log=1 mode */
   body.log #card {
     max-width: 540px;
-    height: 360px;
+    height: 330px;
   }
 
   .ok { color: #10b981; }
@@ -284,39 +331,56 @@
     border-radius: 4px;
   }
 
+  @-webkit-keyframes spin {
+    to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+  }
   @keyframes spin {
-    to { transform: rotate(360deg); }
+    to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
   }
 
+  @-webkit-keyframes popIn {
+    0% { -webkit-transform: scale(0); transform: scale(0); opacity: 0; }
+    100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+  }
   @keyframes popIn {
-    0% { transform: scale(0); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+    0% { -webkit-transform: scale(0); transform: scale(0); opacity: 0; }
+    100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
   }
 
+  @-webkit-keyframes fadeUp {
+    0% { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
+    100% { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+  }
   @keyframes fadeUp {
-    0% { opacity: 0; transform: translateY(10px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
+    100% { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
   }
 
+  @-webkit-keyframes pulse {
+    0%, 100% { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+    50% { opacity: 0.45; -webkit-transform: scale(0.85); transform: scale(0.85); }
+  }
   @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.85); }
+    0%, 100% { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+    50% { opacity: 0.45; -webkit-transform: scale(0.85); transform: scale(0.85); }
   }
 
-   footer {
-    margin-top: -12px;
-    font-size: 18px;
+  footer {
+    font-size: 16px;
     font-weight: 800;
     color: #7fd0a0;
     letter-spacing: 0.5px;
     background: #11151b;
     display: inline-block;
-    padding: 8px 18px;
+    padding: 7px 16px;
     border: 1px solid #1e2732;
     border-radius: 20px;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
   }
 </style>
+
+
 
 
 </head>
