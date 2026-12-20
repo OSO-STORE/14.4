@@ -19063,13 +19063,7 @@ function makeRpc(worker) {
         // Eleven different layouts returned the identical errno, which is
         // what that looks like from the outside.
         // ==============================================================
-        const KW_BY_FW = {
-            "12.00": { notify: 0x27140, debugOut: 0x0D200, getpid: 0x2CB60, open: 0x1C2E0, close: 0x2A7C0 },
-            "12.02": { notify: 0x27140, debugOut: 0x0D200, getpid: 0x2CB60, open: 0x1C2E0, close: 0x2A7C0 },
-            "13.00": { notify: 0x008B0, debugOut: 0x0B880, getpid: 0x2CB70, open: 0x2ACE0, close: 0x19C10 },
-            "13.50": { notify: 0x2AA30, debugOut: 0x10130, getpid: 0x2CB70, open: 0x2AEE0, close: 0x21090 },
-            "13.52": { notify: 0x2AA30, debugOut: 0x10130, getpid: 0x2CB70, open: 0x2AEE0, close: 0x21090 }
-        };
+        
         const KW = KW_BY_FW[fwKey];
         state("userland probe", "warn");
 
