@@ -1,35 +1,5 @@
 (function () {
-  // ===================================================================
-  // H4 -- the 14.04 HEN loader for the zrm page.
-  //
-  // Same five calls as the proven 14.02 route (HENBIN/HENRWX/HENCOPY/
-  // HENCHECK/HENGO), with ONE difference that matters: the allowlist is
-  // rebuilt from OUR blob, measured offline against hen.bin itself, not
-  // inherited from the 14.02 profile. The 1402 gates would all FAIL here
-  // and failing them would be the correct answer -- 1404 is a different
-  // build with its own dispatcher arms.
-  //
-  // MEASURED on E:\Ps4-expoit\1404hen\hen.bin, 574,304 B,
-  // sha256 286b451f..ebb1b, head e9 8b 59 00 00 -> entry 0x5990, 9 chunks:
-  //      0x59db   66 2d da 01 66 3d a2 03   sub ax,0x1da ; cmp ax,0x3a2
-  //                                         (the range top is 474+930 = 1404,
-  //                                          the 1402 form 0x3a0 is GONE)
-  //      0x1266c  66 81 ff 7c 05            cmp di,0x57c      (1402 @0x1265e)
-  //      0x2720   66 81 7c 24 16 7c 05      cmp [rsp+0x16],0x57c  (@0x2713)
-  //      0x3b4c   66 81 fe 7c 05            cmp si,0x57c      (@0x3b41)
-  //      0x51e9   66 41 81 fe 7c 05         cmp r14w,0x57c    (@0x51dd)
-  //      0xc8c0   "[HEN]"                   the config tag
-  //   no "[GoldHEN]" anywhere, "/data" present at 0xb7b0, and the
-  //   restart-suppression codegen is absent in BOTH the 1402 and the 1404
-  //   form, so HEN may restart ShellUI itself.
-  //
-  // Each 1404 arm sits a few bytes AFTER its 1402 sibling, which is what a
-  // correctly added `case 1404:` looks like in the compiled switch. Five
-  // independent arms is a much stronger identity check than a hash alone,
-  // because it says the port is IN the code path, not merely in the file.
-  //
-  // NOTHING IS LAUNCHED HERE. H4.go() is a separate call.
-  // ===================================================================
+
   var H = { bin: null, map: null, fd: -1, size: 0x200000, done: 0,
             ready: false, started: false, entry: 0, chunks: 0, kind: "hen" };
   window.H4 = H;
@@ -38,11 +8,11 @@
   var PROFILES = {
     goldhen: {
       url: "bin/goldhen_1404.bin",
-      bytes: 324984,
+      bytes: 326584,
       entry: 0x16ab,
       chunks: 5,
-      sum: 0x26387a2,
-      sha: "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870",
+      sum: 0x264ca43,
+      sha: "2b43734a0a893dad1aa7b64d6a42d10e257a0a23ca454eba49e76b7da326fe96",
     },
   };
 
@@ -98,8 +68,8 @@
         sum:         (sum === prof.sum),
         kexecCall:   at(b, 0x16cd, [0xbf,0x0b,0x00,0x00,0x00,0x31,0xc0,0xe8,0xca,0x01,0x00,0x00]),
         syscallStub: at(b, 0x18a3, [0x48,0x31,0xc0,0x49,0x89,0xca,0x0f,0x05,0xc3]),
-        goldTag:     (findB(b, A("[GoldHEN]")) === 0x4f263),
-        alreadyTag:  (findB(b, A("GoldHEN is already loaded!")) === 0x4f373),
+        goldTag:     (findB(b, A("[GoldHEN]")) === 0x4f8a3),
+        alreadyTag:  (findB(b, A("GoldHEN is already loaded!")) === 0x4f9b3),
         noHen:       (findB(b, A("[HEN]")) < 0)
       };
     } else {
